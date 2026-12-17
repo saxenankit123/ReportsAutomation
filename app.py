@@ -10,6 +10,7 @@ import time
 
 app = Flask(__name__)
 SUMMARY_FILE = "Summary.xlsx"
+DOMAIN_GUIDANCE_FILE = "child_wellbeing_domain_guidance_english_hindi.xlsx"
 UPLOAD_FOLDER = "uploads"
 OUTPUT_FOLDER_BASE = "output"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
@@ -19,10 +20,14 @@ def upload_file():
     if request.method == 'POST':
         file = request.files['file']
         language = request.form.get('language')
+        isReport6th7th = request.form.get('is6th7th')
         if file:
             filepath = os.path.join(UPLOAD_FOLDER, file.filename)
             file.save(filepath)
-            output_folder = process_file(filepath,language)
+            if isReport6th7th == "TRUE":
+                output_folder = process_file_6th_7th(filepath,language)
+            else:
+                output_folder = process_file(filepath,language)
             zip_path = create_zip(output_folder)
             
             # Schedule cleanup after 5 seconds to ensure file transfer completes
@@ -138,6 +143,7 @@ def load_summary():
     return summary_dict
 
 summary_data = load_summary()
+domain_guidance_data = pd.read_excel(DOMAIN_GUIDANCE_FILE, sheet_name="Guidance")
 
 def get_response(parameter, score,language):
     """Fetch response based on the score range for the given parameter."""
@@ -185,6 +191,15 @@ def cleanup(folder_path, zip_path, uploaded_file):
     except Exception as e:
         print(f"Error during cleanup: {e}")
 
+
+def process_file_6th_7th(filepath,language):
+    df = pd.read_excel(filepath) if filepath.endswith('.xlsx') else pd.read_csv(filepath)
+    df.rename(columns=lambda x: x.strip(), inplace=True)
+    output_folder = get_output_folder()
+    for index, row in df.iterrows():
+        generate_pdf_6th_7th(row, output_folder,language)
+    return output_folder
+
 def process_file(filepath,language):
     df = pd.read_excel(filepath) if filepath.endswith('.xlsx') else pd.read_csv(filepath)
     df.rename(columns=lambda x: x.strip(), inplace=True)
@@ -203,6 +218,52 @@ options = {
     "load-error-handling": "ignore",
     "print-media-type": "",
 }
+
+def generate_pdf_6th_7th(data,output_folder,language):
+    data = clean_data(data)
+    add_domain_guidance(data, language)
+    rendered_html = create_html(data, language, "report_6th_7th")
+
+    return create_pdf(data,rendered_html,output_folder,"report_6th_7th")
+
+
+def add_domain_guidance(data, language):
+    """Populate the five 6th/7th domain sections from their section scores."""
+    domain_sections = [
+        "Physical activities and health",
+        "General Mood and Feeling",
+        "Family and Free Time",
+        "Friends",
+        "School & Learning",
+    ]
+
+    for section_number, domain in enumerate(domain_sections, start=1):
+        score_key = f"section_{section_number}_score"
+        score = int(float(data[score_key]))
+        lower_column = "Lower Bound"
+        upper_column = "Upper Bound"
+        domain_column = "Domain_Hindi" if language == "Hindi" else "Domain"
+        status_column = "Status_Hindi" if domain_column == "Domain_Hindi" else "Status"
+        summary_column = "Summary_Hindi" if domain_column == "Domain_Hindi" else "Summary"
+        actions_column = "Actions_Hindi" if domain_column == "Domain_Hindi" else "Actions"
+        domain_name = domain_guidance_data.loc[
+            domain_guidance_data["Domain"] == domain, domain_column
+        ].iloc[0]
+        domain_rows = domain_guidance_data[domain_guidance_data["Domain"] == domain]
+        lower_bounds = pd.to_numeric(domain_rows[lower_column], errors="coerce")
+        upper_bounds = pd.to_numeric(domain_rows[upper_column], errors="coerce")
+        lower_matches = lower_bounds.isna() | (lower_bounds <= score)
+        upper_matches = upper_bounds.isna() | (score <= upper_bounds)
+        match = domain_rows[lower_matches & upper_matches]
+        if match.empty:
+            raise ValueError(f"No guidance found for {domain} with score {score}")
+
+        row = match.iloc[0]
+        data[f"section_{section_number}_domain"] = domain_name
+        data[f"section_{section_number}_status"] = row[status_column]
+        data[f"section_{section_number}_summary"] = row[summary_column]
+        data[f"section_{section_number}_actions"] = row[actions_column]
+
 
 def generate_pdf(data,output_folder,language):
     data = clean_data(data)
@@ -244,6 +305,16 @@ def create_html(data,language,type):
         else:
             rendered_html = render_template("report_template_english.html", data=data)
 
+    if (type == "report_6th_7th"):
+        if language=="Hindi":
+            rendered_html = render_template(
+                "report_template_hindi_6th7th.html", data=data, language=language
+            )
+        else:
+            rendered_html = render_template(
+                "report_template_english_6th7th.html", data=data, language=language
+            )
+
     if (type == "prescription"):
         rendered_html = render_template("prespcription_template_english.html", **data)
 
@@ -267,8 +338,35 @@ def create_pdf(data,rendered_html,output_folder,type):
 
     if type == "prescription":
         pdf_path = get_unique_filename_prescription(data,output_folder)
+
+    if type == "report_6th_7th":
+        pdf_path = get_unique_filename_report_6th_7th(data,output_folder)
     # Generate PDF
     pdfkit.from_string(rendered_html, pdf_path, options=options)
+    return pdf_path
+
+def get_unique_filename_report_6th_7th(data,output_folder):
+    class_name = str(data.get('Class', 'Unknown')).replace(" ", "_")
+    child_name = data.get('Name', 'Unknown')
+
+    if pd.isna(child_name):
+        child_name = "Unknown"
+    else:
+        child_name = str(child_name).replace(" ", "_")
+    
+    father_name = get_father_name(data)
+    base_filename = f"{class_name}_{child_name}_{father_name}"
+    extension = ".pdf"
+    counter = 1
+
+    # Construct initial file path
+    pdf_path = os.path.join(output_folder, base_filename + extension)
+
+    # Check if file exists, and if so, append a counter
+    while os.path.exists(pdf_path):
+        pdf_path = os.path.join(output_folder, f"{base_filename}_{counter}{extension}")
+        counter += 1  # Increment counter if file exists
+
     return pdf_path
     
 def get_unique_filename(data,output_folder):

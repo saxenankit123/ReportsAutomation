@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>कल्याण स्क्रीनिंग रिपोर्ट</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin-left: 40px;
+            margin-right: 40px;
+            margin-top: 5px;
+        }
+
+        p {
+            margin: 5px;
+        }
+
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <table style="width: 100%; border: none">
+            <tr>
+                <td style="text-align: left;">
+                    <img src="/static/dev-consortium.png" style="width: 140px; height: auto;max-width: 100%;">
+                </td>
+                <td style="text-align: right;">
+                    <img src="/static/teen-book.png" style="width: 90px; height: auto;max-width: 100%;">
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div>
+
+        <p style="text-align: center;margin-top: 10px;">
+            <span style="background-color: orange; padding-left:10px;padding-right:10px;color: white;">
+                टीनबुक कल्याण स्क्रीनिंग रिपोर्ट
+            </span>
+        </p>
+        <table style="border: 1px solid black;margin:auto;width: 80%;">
+            <tr>
+                <td colspan="2" style="font-size: small;border-right: 1px solid black;">
+                    <p><strong>छात्र की व्यक्तिगत जानकारी</strong></p>
+                    <p><strong>नाम:</strong> {{ data['Name'] }}</p>
+                    <p><strong>कक्षा:</strong> {{ data['Class'] }}</p>
+                    <p><strong>आयु:</strong> {{ data['Age'] }}</p>
+                    <p><strong>लिंग:</strong> {{ data['Gender'] }}</p>
+                    <p><strong>विद्यालय:</strong> {{ data['School Name'] }}</p>
+                    <p><strong>स्क्रीनिंग की तारीख:</strong> {{ data['Date'] }}</p>
+                </td>
+                <td style="font-size: small;border-bottom: 1 px solid black;">
+                    <p><strong>कल्याण स्थिति</strong></p>
+                    <p><strong>{{ data['section_1_domain'] }}:</strong> {{ data['section_1_status'] }}</p>
+                    <p><strong>{{ data['section_2_domain'] }}:</strong> {{ data['section_2_status'] }}</p>
+                    <p><strong>{{ data['section_3_domain'] }}:</strong> {{ data['section_3_status'] }}</p>
+                    <p><strong>{{ data['section_4_domain'] }}:</strong> {{ data['section_4_status'] }}</p>
+                    <p><strong>{{ data['section_5_domain'] }}:</strong> {{ data['section_5_status'] }}</p>
+                </td>
+            </tr>
+        </table>
+
+        <table style="margin-top: 10px;text-align: justify;">
+
+            <tr>
+                <td>
+                    <p style="background-color:rgb(177, 50, 0);">
+                        <span
+                            style="background-color:rgb(177, 50, 0); padding-left:5px;padding-right:5px;color: white;">छात्र के कल्याण क्षेत्रों का विवरण और सुझाव</span>
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; padding: 8px;">
+                    <p style="font-size: smaller;">
+                        <span style="color: rgb(177, 50, 0);"><strong>क्षेत्र:</strong> {{ data['section_1_domain'] }}</span><br>
+                        <strong>स्थिति:</strong> {{ data['section_1_status'] }}<br>
+                        <strong>सारांश:</strong> {{ data['section_1_summary'] }}<br>
+                        <strong>कार्यवाही:</strong><br><span style="white-space: pre-line;">{{ data['section_1_actions'] }}</span>
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; padding: 8px;">
+                    <p style="font-size: smaller;">
+                        <span style="color: rgb(177, 50, 0);"><strong>क्षेत्र:</strong> {{ data['section_2_domain'] }}</span><br>
+                        <strong>स्थिति:</strong> {{ data['section_2_status'] }}<br>
+                        <strong>सारांश:</strong> {{ data['section_2_summary'] }}<br>
+                        <strong>कार्यवाही:</strong><br><span style="white-space: pre-line;">{{ data['section_2_actions'] }}</span>
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; padding: 8px;">
+                    <p style="font-size: smaller;">
+                        <span style="color: rgb(177, 50, 0);"><strong>क्षेत्र:</strong> {{ data['section_3_domain'] }}</span><br>
+                        <strong>स्थिति:</strong> {{ data['section_3_status'] }}<br>
+                        <strong>सारांश:</strong> {{ data['section_3_summary'] }}<br>
+                        <strong>कार्यवाही:</strong><br><span style="white-space: pre-line;">{{ data['section_3_actions'] }}</span>
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; padding: 8px;">
+                    <p style="font-size: smaller;">
+                        <span style="color: rgb(177, 50, 0);"><strong>क्षेत्र:</strong> {{ data['section_4_domain'] }}</span><br>
+                        <strong>स्थिति:</strong> {{ data['section_4_status'] }}<br>
+                        <strong>सारांश:</strong> {{ data['section_4_summary'] }}<br>
+                        <strong>कार्यवाही:</strong><br><span style="white-space: pre-line;">{{ data['section_4_actions'] }}</span>
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid black; padding: 8px;">
+                    <p style="font-size: smaller;">
+                        <span style="color: rgb(177, 50, 0);"><strong>क्षेत्र:</strong> {{ data['section_5_domain'] }}</span><br>
+                        <strong>स्थिति:</strong> {{ data['section_5_status'] }}<br>
+                        <strong>सारांश:</strong> {{ data['section_5_summary'] }}<br>
+                        <strong>कार्यवाही:</strong><br><span style="white-space: pre-line;">{{ data['section_5_actions'] }}</span>
+                    </p>
+                </td>
+            </tr>
+            </tr>
+            <tr>
+                <td>
+                    <p style="font-size: smaller;margin-top: 10px;text-align: right;">
+                        <img src="/static/signature.png" style="width: 90px; height: auto;max-width: 100%;"><br>
+                        <span style="color: black;">
+                            डॉ. शिशिर पालसापुरे,<br>
+                            वरिष्ठ मनोवैज्ञानिक, एम.एससी. - अनुप्रयुक्त मनोविज्ञान,<br>
+                            बी.एच.एम.एस., एम.डी. - होम्योपैथी
+                        </span>
+                    </p>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+
+</html>
