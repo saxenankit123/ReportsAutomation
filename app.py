@@ -354,8 +354,8 @@ def get_unique_filename_report_6th_7th(data,output_folder):
     else:
         child_name = str(child_name).replace(" ", "_")
     
-    father_name = get_father_name(data)
-    base_filename = f"{class_name}_{child_name}_{father_name}"
+    gender = data.get('gender', 'Unknown')
+    base_filename = f"{class_name}_{child_name}_{gender}"
     extension = ".pdf"
     counter = 1
 

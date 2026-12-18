@@ -50,7 +50,7 @@
                     <p><strong>Name:</strong> {{ data['Name'] }}</p>
                     <p><strong>Class:</strong> {{ data['Class'] }}</p>
                     <p><strong>Age:</strong> {{ data['Age'] }}</p>
-                    <p><strong>Gender:</strong> {{ data['Gender'] }}</p>
+                    <p><strong>Gender:</strong> {{ data['gender'] }}</p>
                     <p><strong>School:</strong> {{ data['School Name'] }}</p>
                     <p><strong>Date of Screening:</strong> {{ data['Date'] }}</p>
                 </td>
@@ -79,50 +79,70 @@
             <tr>
                 <td style="border: 1px solid black; padding: 8px;">
                     <p style="font-size: smaller;">
-                        <span style="color: rgb(177, 50, 0);"><strong>{% if language == 'Hindi' %}क्षेत्र{% else %}Domain{% endif %}:</strong> {{ data['section_1_domain'] }}</span><br>
-                        <strong>{% if language == 'Hindi' %}स्थिति{% else %}Status{% endif %}:</strong> {{ data['section_1_status'] }}<br>
-                        <strong>{% if language == 'Hindi' %}सारांश{% else %}Summary{% endif %}:</strong> {{ data['section_1_summary'] }}<br>
-                        <strong>{% if language == 'Hindi' %}कार्यवाही{% else %}Actions{% endif %}:</strong><br><span style="white-space: pre-line;">{{ data['section_1_actions'] }}</span>
+                        <span style="color: rgb(177, 50, 0);"><strong>{% if language == 'Hindi' %}क्षेत्र{% else
+                                %}Domain{% endif %}:</strong> {{ data['section_1_domain'] }}</span><br>
+                        <strong>{% if language == 'Hindi' %}स्थिति{% else %}Status{% endif %}:</strong> {{
+                        data['section_1_status'] }}<br>
+                        <strong>{% if language == 'Hindi' %}सारांश{% else %}Summary{% endif %}:</strong> {{
+                        data['section_1_summary'] }}<br>
+                        <strong>{% if language == 'Hindi' %}कार्यवाही{% else %}Actions{% endif %}:</strong><br><span
+                            style="white-space: pre-line;">{{ data['section_1_actions'] }}</span>
                     </p>
                 </td>
             </tr>
             <tr>
                 <td style="border: 1px solid black; padding: 8px;">
                     <p style="font-size: smaller;">
-                        <span style="color: rgb(177, 50, 0);"><strong>{% if language == 'Hindi' %}क्षेत्र{% else %}Domain{% endif %}:</strong> {{ data['section_2_domain'] }}</span><br>
-                        <strong>{% if language == 'Hindi' %}स्थिति{% else %}Status{% endif %}:</strong> {{ data['section_2_status'] }}<br>
-                        <strong>{% if language == 'Hindi' %}सारांश{% else %}Summary{% endif %}:</strong> {{ data['section_2_summary'] }}<br>
-                        <strong>{% if language == 'Hindi' %}कार्यवाही{% else %}Actions{% endif %}:</strong><br><span style="white-space: pre-line;">{{ data['section_2_actions'] }}</span>
+                        <span style="color: rgb(177, 50, 0);"><strong>{% if language == 'Hindi' %}क्षेत्र{% else
+                                %}Domain{% endif %}:</strong> {{ data['section_2_domain'] }}</span><br>
+                        <strong>{% if language == 'Hindi' %}स्थिति{% else %}Status{% endif %}:</strong> {{
+                        data['section_2_status'] }}<br>
+                        <strong>{% if language == 'Hindi' %}सारांश{% else %}Summary{% endif %}:</strong> {{
+                        data['section_2_summary'] }}<br>
+                        <strong>{% if language == 'Hindi' %}कार्यवाही{% else %}Actions{% endif %}:</strong><br><span
+                            style="white-space: pre-line;">{{ data['section_2_actions'] }}</span>
                     </p>
                 </td>
             </tr>
             <tr>
                 <td style="border: 1px solid black; padding: 8px;">
                     <p style="font-size: smaller;">
-                        <span style="color: rgb(177, 50, 0);"><strong>{% if language == 'Hindi' %}क्षेत्र{% else %}Domain{% endif %}:</strong> {{ data['section_3_domain'] }}</span><br>
-                        <strong>{% if language == 'Hindi' %}स्थिति{% else %}Status{% endif %}:</strong> {{ data['section_3_status'] }}<br>
-                        <strong>{% if language == 'Hindi' %}सारांश{% else %}Summary{% endif %}:</strong> {{ data['section_3_summary'] }}<br>
-                        <strong>{% if language == 'Hindi' %}कार्यवाही{% else %}Actions{% endif %}:</strong><br><span style="white-space: pre-line;">{{ data['section_3_actions'] }}</span>
+                        <span style="color: rgb(177, 50, 0);"><strong>{% if language == 'Hindi' %}क्षेत्र{% else
+                                %}Domain{% endif %}:</strong> {{ data['section_3_domain'] }}</span><br>
+                        <strong>{% if language == 'Hindi' %}स्थिति{% else %}Status{% endif %}:</strong> {{
+                        data['section_3_status'] }}<br>
+                        <strong>{% if language == 'Hindi' %}सारांश{% else %}Summary{% endif %}:</strong> {{
+                        data['section_3_summary'] }}<br>
+                        <strong>{% if language == 'Hindi' %}कार्यवाही{% else %}Actions{% endif %}:</strong><br><span
+                            style="white-space: pre-line;">{{ data['section_3_actions'] }}</span>
                     </p>
                 </td>
             </tr>
             <tr>
                 <td style="border: 1px solid black; padding: 8px;">
                     <p style="font-size: smaller;">
-                        <span style="color: rgb(177, 50, 0);"><strong>{% if language == 'Hindi' %}क्षेत्र{% else %}Domain{% endif %}:</strong> {{ data['section_4_domain'] }}</span><br>
-                        <strong>{% if language == 'Hindi' %}स्थिति{% else %}Status{% endif %}:</strong> {{ data['section_4_status'] }}<br>
-                        <strong>{% if language == 'Hindi' %}सारांश{% else %}Summary{% endif %}:</strong> {{ data['section_4_summary'] }}<br>
-                        <strong>{% if language == 'Hindi' %}कार्यवाही{% else %}Actions{% endif %}:</strong><br><span style="white-space: pre-line;">{{ data['section_4_actions'] }}</span>
+                        <span style="color: rgb(177, 50, 0);"><strong>{% if language == 'Hindi' %}क्षेत्र{% else
+                                %}Domain{% endif %}:</strong> {{ data['section_4_domain'] }}</span><br>
+                        <strong>{% if language == 'Hindi' %}स्थिति{% else %}Status{% endif %}:</strong> {{
+                        data['section_4_status'] }}<br>
+                        <strong>{% if language == 'Hindi' %}सारांश{% else %}Summary{% endif %}:</strong> {{
+                        data['section_4_summary'] }}<br>
+                        <strong>{% if language == 'Hindi' %}कार्यवाही{% else %}Actions{% endif %}:</strong><br><span
+                            style="white-space: pre-line;">{{ data['section_4_actions'] }}</span>
                     </p>
                 </td>
             </tr>
             <tr>
                 <td style="border: 1px solid black; padding: 8px;">
                     <p style="font-size: smaller;">
-                        <span style="color: rgb(177, 50, 0);"><strong>{% if language == 'Hindi' %}क्षेत्र{% else %}Domain{% endif %}:</strong> {{ data['section_5_domain'] }}</span><br>
-                        <strong>{% if language == 'Hindi' %}स्थिति{% else %}Status{% endif %}:</strong> {{ data['section_5_status'] }}<br>
-                        <strong>{% if language == 'Hindi' %}सारांश{% else %}Summary{% endif %}:</strong> {{ data['section_5_summary'] }}<br>
-                        <strong>{% if language == 'Hindi' %}कार्यवाही{% else %}Actions{% endif %}:</strong><br><span style="white-space: pre-line;">{{ data['section_5_actions'] }}</span>
+                        <span style="color: rgb(177, 50, 0);"><strong>{% if language == 'Hindi' %}क्षेत्र{% else
+                                %}Domain{% endif %}:</strong> {{ data['section_5_domain'] }}</span><br>
+                        <strong>{% if language == 'Hindi' %}स्थिति{% else %}Status{% endif %}:</strong> {{
+                        data['section_5_status'] }}<br>
+                        <strong>{% if language == 'Hindi' %}सारांश{% else %}Summary{% endif %}:</strong> {{
+                        data['section_5_summary'] }}<br>
+                        <strong>{% if language == 'Hindi' %}कार्यवाही{% else %}Actions{% endif %}:</strong><br><span
+                            style="white-space: pre-line;">{{ data['section_5_actions'] }}</span>
                     </p>
                 </td>
             </tr>
